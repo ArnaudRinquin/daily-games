@@ -23,7 +23,7 @@ Worker.
 - Optional: macOS with the `shortcuts` CLI to sign the iPhone Shortcut; Chrome + `sips` for `scripts/images.sh`.
 
 **Tools / runtime**
-- Node 24 (`.nvmrc`), pnpm 10 (pinned in `package.json` `packageManager`; CI needs it).
+- Node 26 (`.nvmrc`), pnpm 10 (pinned in `package.json` `packageManager`; CI needs it).
 - TypeScript, `wrangler`, `hono` (HTTP routing), `grammy` (Telegram bot), Vite + React (Mini App), Vitest + `@cloudflare/vitest-pool-workers` (tests in workerd with real D1).
 
 **Secrets (Worker, via `wrangler secret put`)**
