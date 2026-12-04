@@ -1,5 +1,5 @@
 import { Bot } from 'grammy';
-import type { UserFromGetMe } from 'grammy/types';
+import type { BotFullInfo } from 'grammy/types';
 import type { AppEnv } from '../env';
 import { registerGroups } from './groups';
 import { registerIngest } from './ingest';
@@ -20,7 +20,7 @@ export type { AppBot, AppContext } from './types';
  * `getMe` used to make that self-correcting; supplying botInfo does not, hence
  * the hard check.
  */
-function botInfo(env: AppEnv): UserFromGetMe {
+function botInfo(env: AppEnv): BotFullInfo {
   if (!env.BOT_USERNAME) {
     throw new Error(
       'BOT_USERNAME is not set in wrangler.jsonc. Every group invite link is ' +
@@ -36,12 +36,15 @@ function botInfo(env: AppEnv): UserFromGetMe {
     // Privacy mode stays ON: the only group input is a command addressed to us.
     can_read_all_group_messages: false,
     supports_inline_queries: false,
+    supports_guest_queries: false,
+    needs_inline_query_location: false,
     supports_join_request_queries: false,
     can_connect_to_business: false,
     can_manage_bots: false,
     has_main_web_app: false,
     has_topics_enabled: false,
     allows_users_to_create_topics: false,
+    has_topic_sidebar: false,
   };
 }
 

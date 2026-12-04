@@ -10,6 +10,11 @@ import type { AppBot, AppContext } from './types';
 const IN_CHAT = new Set(['member', 'administrator', 'creator', 'restricted']);
 const OUT_OF_CHAT = new Set(['left', 'kicked']);
 
+/** Always set: createBot supplies botInfo with BOT_USERNAME and throws without it. */
+function botUsername(ctx: AppContext): string {
+  return ctx.me.username!;
+}
+
 function groupIntro(botUsername: string, chatId: number): string {
   return [
     "I'll collect everyone's daily puzzle results by DM and post the leaderboard here.",
@@ -80,7 +85,7 @@ export function registerGroups(bot: AppBot): void {
     await upsertGroup(ctx.env.DB, chat.id, chat.title);
     if (!wasOut) return; // a promotion, not an arrival — don't re-announce
 
-    await ctx.reply(groupIntro(ctx.me.username, chat.id), {
+    await ctx.reply(groupIntro(botUsername(ctx), chat.id), {
       link_preview_options: { is_disabled: true },
     });
   });
@@ -94,7 +99,7 @@ export function registerGroups(bot: AppBot): void {
     if (!player) {
       await ctx.reply(
         `${ctx.from?.first_name ?? 'You'}: DM me first so I can send you reminders 👉 ` +
-          joinLink(ctx.me.username, ctx.chat.id),
+          joinLink(botUsername(ctx), ctx.chat.id),
         { link_preview_options: { is_disabled: true } },
       );
       return;
@@ -117,7 +122,7 @@ export function registerGroups(bot: AppBot): void {
     const members = (await getAllGroupMembers(ctx.env.DB)).get(ctx.chat.id) ?? [];
     if (members.length === 0) {
       await ctx.reply(
-        `Nobody has joined yet 👉 ${joinLink(ctx.me.username, ctx.chat.id)}`,
+        `Nobody has joined yet 👉 ${joinLink(botUsername(ctx), ctx.chat.id)}`,
         { link_preview_options: { is_disabled: true } },
       );
       return;
@@ -161,7 +166,7 @@ export function registerGroups(bot: AppBot): void {
 
   // Anything else addressed to the bot in a group: point at the DM.
   bot.chatType(['group', 'supergroup']).command('start', async (ctx) => {
-    await ctx.reply(groupIntro(ctx.me.username, ctx.chat.id), {
+    await ctx.reply(groupIntro(botUsername(ctx), ctx.chat.id), {
       link_preview_options: { is_disabled: true },
     });
   });
