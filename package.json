@@ -17,21 +17,21 @@
     "images": "bash scripts/images.sh"
   },
   "dependencies": {
-    "grammy": "^1.48.0",
-    "hono": "^5.0.1"
+    "grammy": "^1.48.1",
+    "hono": "^5.0.6"
   },
   "devDependencies": {
     "@cloudflare/vitest-pool-workers": "^0.23.0",
     "@types/node": "^26.6.12",
-    "@types/react": "^19.3.3",
+    "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.1",
+    "@vitejs/plugin-react": "^6.4.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "typescript": "^7.0.2",
-    "vite": "^8.4.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
     "vitest": "^4.1.11",
-    "wrangler": "^4.173.1"
+    "wrangler": "^4.177.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
